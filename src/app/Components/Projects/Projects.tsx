@@ -11,21 +11,21 @@ const Projects = () => {
       description: "AR solutions for business and marketing. Providing a powerful way for businesses to create more engaging and interactive experiences for their customers.",
       tech: ["AngularJS", "AR", "Bootstrap"],
       link: "https://blitzar.app/",
-      image: "/projects/blitzar.png",
+      image: "/blitzar.png",
     },
     {
       title: "ShareKayak",
       description: "Effortless self-service rentals for Kayaks, SUPs, & Bikes. Book, unlock & enjoy your adventure anytime.",
       tech: ["React", "Next.js", "UI/UX"],
       link: "https://sharekayak.com/en",
-      image: "/projects/sharekayak.png",
+      image: "/sharekayak.png",
     },
     {
       title: "Xipp.AI",
       description: "AI-Powered Hiring for Recruiters & Job Seekers. Delivers smarter hires and zero admin hassle with instant CV insights.",
       tech: ["React", "Next.js", "AI", "Tailwind"],
       link: "https://xipp.ai/en",
-      image: "/projects/xippai.png",
+      image: "/xipp.png",
     },
   ];
 
