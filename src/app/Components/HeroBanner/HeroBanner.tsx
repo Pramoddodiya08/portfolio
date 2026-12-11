@@ -1,46 +1,29 @@
 "use client";
-import React, { useState, useEffect, useRef } from "react";
-import BIRDS from "vanta/dist/vanta.birds.min";
-import * as THREE from "three";
+import React from "react";
 import { motion } from "framer-motion";
-
-interface VantaInstance {
-  destroy: () => void;
-}
+import { useVantaEffect } from "../../lib/useVantaEffect";
 
 const HeroBanner: React.FC = () => {
-  const [vantaEffect, setVantaEffect] = useState<VantaInstance | null>(null);
-  const vantaRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (!vantaEffect && vantaRef.current) {
-      const effect = BIRDS({
-        el: vantaRef.current,
-        THREE: THREE,
-        mouseControls: true,
-        touchControls: true,
-        gyroControls: false,
-        minHeight: 600.0,
-        minWidth: 600.0,
-        colorMode: "lerp",
-        birdSize: 0.8,
-        scale: 1.0,
-        scaleMobile: 1.0,
-        separation: 50.0,
-        alignment: 50.0,
-        cohesion: 20.0,
-        color1: "#FFB703", // Yellow
-        color2: "#FB8500", // Orange
-        backgroundColor: 0x050505, // Deep Black
-      });
-      setVantaEffect(effect);
+  const vantaRef = useVantaEffect(
+    () => import("vanta/dist/vanta.birds.min"),
+    {
+      mouseControls: true,
+      touchControls: true,
+      gyroControls: false,
+      minHeight: 600.0,
+      minWidth: 600.0,
+      colorMode: "lerp",
+      birdSize: 0.8,
+      scale: 1.0,
+      scaleMobile: 1.0,
+      separation: 50.0,
+      alignment: 50.0,
+      cohesion: 20.0,
+      color1: "#FFB703", // Yellow
+      color2: "#FB8500", // Orange
+      backgroundColor: 0x050505, // Deep Black
     }
-    return () => {
-      if (vantaEffect) {
-        vantaEffect.destroy();
-      }
-    };
-  }, [vantaEffect]);
+  );
 
   const titleWords = "I'm a Developer".split(" ");
 

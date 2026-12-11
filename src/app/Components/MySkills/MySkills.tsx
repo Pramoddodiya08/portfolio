@@ -1,50 +1,31 @@
 "use client";
-import React, { useEffect, useRef, useState } from "react";
+import React from "react";
 import { BiLogoHtml5 } from "react-icons/bi";
 import { FaReact } from "react-icons/fa";
 import { RiAngularjsLine, RiNextjsLine } from "react-icons/ri";
 import { SiAltiumdesigner } from "react-icons/si";
 import { TbBrandJavascript } from "react-icons/tb";
-import VANTA from "vanta/dist/vanta.dots.min";
-import * as THREE from "three";
 import { motion } from "framer-motion";
-
-interface VantaInstance {
-  destroy: () => void;
-}
+import { useVantaEffect } from "../../lib/useVantaEffect";
 
 function MySkills() {
-  const [vantaEffect, setVantaEffect] = useState<VantaInstance | null>(null);
-  const vantaRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (!vantaEffect && vantaRef.current) {
-      const effect = VANTA({
-        el: vantaRef.current,
-        THREE: THREE,
-        mouseControls: true,
-        touchControls: true,
-        gyroControls: false,
-        minHeight: 200.0,
-        minWidth: 200.0,
-        scale: 1.0,
-        scaleMobile: 1.0,
-        backgroundColor: 0x050505, // Deep Black
-        color: 0xFFB703, // Yellow
-        showLines: false,
-        size: 3.0,
-        spacing: 30.0,
-      }) as VantaInstance;
-      setVantaEffect(effect);
+  const vantaRef = useVantaEffect(
+    () => import("vanta/dist/vanta.dots.min"),
+    {
+      mouseControls: true,
+      touchControls: true,
+      gyroControls: false,
+      minHeight: 200.0,
+      minWidth: 200.0,
+      scale: 1.0,
+      scaleMobile: 1.0,
+      backgroundColor: 0x050505, // Deep Black
+      color: 0xFFB703, // Yellow
+      showLines: false,
+      size: 3.0,
+      spacing: 30.0,
     }
-
-    return () => {
-      if (vantaEffect) {
-        vantaEffect.destroy();
-        setVantaEffect(null);
-      }
-    };
-  }, [vantaEffect]);
+  );
 
   const skills = [
     { icon: <RiAngularjsLine />, name: "Angular" },
