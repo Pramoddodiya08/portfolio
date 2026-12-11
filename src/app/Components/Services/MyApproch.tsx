@@ -1,92 +1,103 @@
 "use client";
 import React from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-
-gsap.registerPlugin(ScrollTrigger);
+import { motion } from "framer-motion";
+import { FaLightbulb, FaCheckCircle } from "react-icons/fa";
 
 function MyApproch() {
+  const chooseMeItems = [
+    {
+      emoji: "💡",
+      text: "Creative Problem Solver with Meticulous Attention to Detail",
+    },
+    {
+      emoji: "🚀",
+      text: "Agile Learner, Constantly Evolving with Emerging Technologies",
+    },
+    {
+      emoji: "🌟",
+      text: "Dedicated to Delivering Exceptional Quality and Timely Solutions",
+    },
+  ];
+
   return (
     <div
-      className="min-h-[80vh] py-[50px] bg-[#0d1117] text-white flex items-center"
-      id="Approch"
+      className="min-h-screen py-32 bg-[#050505] text-foreground flex items-center overflow-hidden"
+      id="approach"
     >
-      <div className=" max-w-[80%] md:max-w-[70%] lg:max-w-[60%] mx-auto rounded-lg shadow-lg p-8">
-        <div className="my-6 bg-[#1c1f26] p-6 rounded-lg">
-          <h3 className="text-2xl font-semibold text-[#ffc107] mb-4 flex items-center">
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              className="h-6 w-6 mr-3"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.19a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"
-              />
-            </svg>
-            My Approach
-          </h3>
-          <p className="text-gray-300 leading-relaxed">
-            I craft code like an artist, blending technical precision with
-            creative vision. My philosophy centers on developing clean,
-            maintainable solutions that not only solve problems but also delight
-            users. I transform complex challenges into elegant, scalable
-            applications that push the boundaries of web development.
+      <div className="max-w-5xl mx-auto px-6 md:px-10 w-full">
+        
+        <div className="text-center mb-16">
+          <span className="font-black uppercase tracking-widest text-primary text-sm mb-4 block">
+            Philosophy
+          </span>
+          <h2 className="text-5xl md:text-7xl font-black mb-6 text-white uppercase tracking-tighter leading-none">
+            My <span className="text-secondary">Approach</span>
+          </h2>
+          <p className="text-lg text-foreground/50 max-w-2xl mx-auto font-light">
+            How I blend technical precision with creative vision to deliver high-performance products.
           </p>
         </div>
 
-        <div className="my-6 bg-[#1c1f26] p-6 rounded-lg">
-          <h3 className="text-2xl font-semibold text-[#ffc107] mb-4 flex items-center">
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              className="h-6 w-6 mr-3"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"
-              />
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M15 12l-3 3m0 0l-3-3m3 3V9"
-              />
-            </svg>
-            Why Choose Me?
-          </h3>
-          <ul className="list-none pl-0 text-gray-300 space-y-3">
-            {[
-              {
-                emoji: "💡",
-                text: "Creative Problem Solver with Meticulous Attention to Detail",
-              },
-              {
-                emoji: "🚀",
-                text: "Agile Learner, Constantly Evolving with Emerging Technologies",
-              },
-              {
-                emoji: "🌟",
-                text: "Dedicated to Delivering Exceptional Quality and Timely Solutions",
-              },
-            ].map((item, index) => (
-              <li
-                key={index}
-                className="flex items-center bg-[#2c3036] p-3 rounded-md hover:bg-[#3c4046] transition-all duration-300"
-              >
-                <span className="mr-3 text-xl">{item.emoji}</span>
-                {item.text}
-              </li>
-            ))}
-          </ul>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          
+          {/* My Approach Card */}
+          <motion.div
+            initial={{ opacity: 0, x: -30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+            className="bg-card p-8 rounded-none border border-border/50 hover:border-primary/50 transition-all duration-500 group cursor-pointer hover:shadow-[0_0_30px_rgba(255,183,3,0.05)]"
+          >
+            <div className="flex items-center mb-6">
+              <div className="w-12 h-12 flex items-center justify-center bg-white/[0.02] border border-white/[0.05] text-primary text-xl group-hover:scale-110 transition-transform duration-300">
+                <FaLightbulb />
+              </div>
+              <h3 className="text-xl font-bold text-white ml-4 uppercase tracking-wide">
+                My Philosophy
+              </h3>
+            </div>
+            <p className="text-foreground/60 font-light leading-relaxed">
+              I craft code like an artist, blending technical precision with
+              creative vision. My philosophy centers on developing clean,
+              maintainable solutions that not only solve problems but also delight
+              users. I transform complex challenges into elegant, scalable
+              applications that push the boundaries of web development.
+            </p>
+          </motion.div>
+
+          {/* Why Choose Me Card */}
+          <motion.div
+            initial={{ opacity: 0, x: 30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+            className="bg-card p-8 rounded-none border border-border/50 hover:border-secondary/50 transition-all duration-500 group cursor-pointer hover:shadow-[0_0_30px_rgba(251,133,0,0.05)]"
+          >
+            <div className="flex items-center mb-6">
+              <div className="w-12 h-12 flex items-center justify-center bg-white/[0.02] border border-white/[0.05] text-secondary text-xl group-hover:scale-110 transition-transform duration-300">
+                <FaCheckCircle />
+              </div>
+              <h3 className="text-xl font-bold text-white ml-4 uppercase tracking-wide">
+                Why Choose Me?
+              </h3>
+            </div>
+            
+            <div className="space-y-4">
+              {chooseMeItems.map((item, index) => (
+                <div
+                  key={index}
+                  className="flex items-center p-4 bg-background/50 border border-border/30 rounded-none 
+                    transition duration-300 ease-in-out 
+                    hover:border-secondary/50 
+                    hover:translate-x-2"
+                >
+                  <span className="mr-4 text-xl">{item.emoji}</span>
+                  <span className="text-foreground/70 text-sm font-light">{item.text}</span>
+                </div>
+              ))}
+            </div>
+          </motion.div>
+
         </div>
       </div>
     </div>

@@ -8,114 +8,123 @@ import {
   FaServer,
   FaCogs,
 } from "react-icons/fa";
-import gsap from "gsap";
+import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import styles from "./Services.module.css";
 
-gsap.registerPlugin(ScrollTrigger);
+// Register GSAP plugin
+if (typeof window !== "undefined") {
+  gsap.registerPlugin(ScrollTrigger);
+}
 
 function Services() {
-  const HeaderRef = useRef(null);
-
-  useEffect(() => {
-    if (!HeaderRef.current) return;
-
-    gsap.from(HeaderRef.current, {
-      opacity: 0,
-      y: 50,
-      skewY: 5,
-      duration: 2,
-      ease: "power4.out",
-      scrollTrigger: {
-        trigger: HeaderRef.current,
-        start: "top 80%",
-        toggleActions: "play none none none",
-      },
-    });
-  }, []);
-
   const services = [
     {
-      icon: (
-        <FaCode className="text-[#ffc107] text-4xl transition-transform transform hover:rotate-[360deg] duration-500" />
-      ),
-      title: "Web Development Services",
-      description:
-        "Providing high-quality web development services for businesses to create impactful online presence.",
+      icon: <FaCode />,
+      title: "Web Development",
+      description: "High-end website development with focus on performance, SEO, and luxury aesthetics.",
     },
     {
-      icon: (
-        <FaLaptop className="text-[#ffc107] text-4xl transition-transform transform hover:rotate-[360deg] duration-500" />
-      ),
-      title: "Single Page Application (SPA) Development",
-      description:
-        "Building fast and efficient SPAs using React and Next.js for optimal performance.",
+      icon: <FaLaptop />,
+      title: "SPA Development",
+      description: "Fast, interactive Single Page Applications built with React and Next.js.",
     },
     {
-      icon: (
-        <FaCogs className="text-[#ffc107] text-4xl transition-transform transform hover:rotate-[360deg] duration-500" />
-      ),
-      title: "Custom Component Libraries",
-      description:
-        "Designing and building reusable, custom component libraries for seamless UI development.",
+      icon: <FaCogs />,
+      title: "UI Components",
+      description: "Custom, reusable component libraries with advanced animations and design tokens.",
     },
     {
-      icon: (
-        <FaRegComments className="text-[#ffc107] text-4xl transition-transform transform hover:rotate-[360deg] duration-500" />
-      ),
-      title: "Frontend Development Consulting",
-      description:
-        "Providing expert consulting to improve frontend architecture, best practices, and code maintainability.",
+      icon: <FaRegComments />,
+      title: "Consulting",
+      description: "Expert advice on frontend architecture, performance optimization, and code quality.",
     },
     {
-      icon: (
-        <FaServer className="text-[#ffc107] text-4xl transition-transform transform hover:rotate-[360deg] duration-500" />
-      ),
-      title: "SSR (Server-Side Rendering) with Next.js",
-      description:
-        "Helping you create SEO-friendly, fast, and dynamic websites with SSR in Next.js.",
+      icon: <FaServer />,
+      title: "SSR Solutions",
+      description: "Server-side rendered applications for optimal speed and search engine visibility.",
     },
     {
-      icon: (
-        <FaShoppingCart className="text-[#ffc107] text-4xl transition-transform transform hover:rotate-[360deg] duration-500" />
-      ),
-      title: "E-commerce Solutions",
-      description:
-        "Creating scalable and efficient e-commerce platforms to drive sales and provide a seamless user experience.",
+      icon: <FaShoppingCart />,
+      title: "E-commerce",
+      description: "Scalable online stores with seamless user flows and high conversion optimization.",
     },
   ];
 
-  return (
-    <section
-      id="service-section"
-      className="bg-[#0d1117] py-12 sm:py-16 md:py-20"
-    >
-      <h2
-        ref={HeaderRef}
-        className={`text-center text-white mb-12 text-[32px] sm:text-[40px] md:text-[50px] font-bold ${styles.animateTitle}`}
-      >
-        My Services
-      </h2>
+  const sectionRef = useRef<HTMLDivElement>(null);
+  const cardsRef = useRef<HTMLDivElement>(null);
 
-      <div className="w-[90%] sm:w-[85%] md:w-[80%] lg:w-[70%] mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        {services.map((service, index) => (
-          <div
-            key={index}
-            className="bg-black text-white p-6 rounded-lg border border-transparent shadow-md transition-all duration-300 ease-out hover:border-[#ffc107] hover:scale-105 hover:shadow-[0_0_20px_rgba(255,193,7,0.5)]"
-          >
-            <div className="flex items-center justify-center mb-4">
-              {service.icon}
+  useEffect(() => {
+    if (!sectionRef.current || !cardsRef.current) return;
+
+    const cards = cardsRef.current.children;
+
+    // GSAP ScrollTrigger Animation
+    gsap.fromTo(
+      cards,
+      { opacity: 0, y: 50, scale: 0.9 },
+      {
+        opacity: 1,
+        y: 0,
+        scale: 1,
+        duration: 0.8,
+        stagger: 0.15,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: cardsRef.current,
+          start: "top 80%",
+          end: "bottom 20%",
+          toggleActions: "play none none none",
+        },
+      }
+    );
+
+    return () => {
+      ScrollTrigger.getAll().forEach((trigger) => trigger.kill());
+    };
+  }, []);
+
+  return (
+    <div id="service-section" ref={sectionRef} className="bg-[#050505] py-32 min-h-screen flex items-center overflow-hidden">
+      <div className="max-w-7xl mx-auto px-6 md:px-10 w-full">
+        
+        <div className="text-center mb-20">
+          <span className="font-black uppercase tracking-widest text-primary text-sm mb-4 block">
+            Offerings
+          </span>
+          <h2 className="text-5xl md:text-7xl font-black mb-6 text-white uppercase tracking-tighter leading-none">
+            Premium <span className="text-secondary">Services</span>
+          </h2>
+          <p className="text-lg text-foreground/50 max-w-2xl mx-auto font-light">
+            Delivering high-performance digital solutions with a focus on luxury design and motion.
+          </p>
+        </div>
+
+        <div
+          ref={cardsRef}
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
+        >
+          {services.map((service, index) => (
+            <div
+              key={index}
+              className="bg-card p-8 rounded-none border border-border/50 hover:border-secondary/50 transition-all duration-500 group cursor-pointer hover:shadow-[0_0_30px_rgba(251,133,0,0.05)] flex flex-col h-full"
+            >
+              <div className="mb-6 text-3xl text-primary group-hover:scale-110 transition-transform duration-300 w-12 h-12 flex items-center justify-center bg-white/[0.02] border border-white/[0.05]">
+                {service.icon}
+              </div>
+              <h3 className="text-xl font-bold text-white mb-3 uppercase tracking-wide">
+                {service.title}
+              </h3>
+              <p className="text-foreground/50 text-sm font-light leading-relaxed flex-grow">
+                {service.description}
+              </p>
+              
+              {/* Subtle accent corner */}
+              <div className="absolute top-0 right-0 w-0 h-0 border-t-2 border-r-2 border-transparent group-hover:border-primary transition-all duration-500"></div>
             </div>
-            <h3 className="text-lg sm:text-xl font-bold text-center mb-2">
-              {service.title}
-            </h3>
-            <p className="text-sm sm:text-base text-center text-gray-300">
-              {service.description}
-            </p>
-          </div>
-        ))}
+          ))}
+        </div>
       </div>
-    </section>
+    </div>
   );
 }
 
